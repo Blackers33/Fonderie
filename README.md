@@ -92,6 +92,7 @@ pnpm --filter @workspace/api dev
 pnpm --filter @workspace/api test
 pnpm --filter @workspace/api test:watch
 pnpm --filter @workspace/api test:cov
+pnpm --filter @workspace/api db:studio
 ```
 
 ### Web (apps/web)
