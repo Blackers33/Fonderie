@@ -147,7 +147,7 @@ Les issues sacrifiables d'un jalon sont tirées en dernier.
 - Une seule séance en cours à la fois, reprise via un bandeau.
 - Performances précédentes par exercice, en lecture seule.
 - Les suppressions survivent au Restore.
-- Le Backup n'envoie que les séances terminées ; le Restore n'a lieu qu'à la connexion.
+- Le Backup n'envoie que les séances finies ; le Restore n'a lieu qu'à la connexion.
 - Déconnexion et suppression d'Account effacent l'appareil.
 - Catalogue public, recherche insensible aux accents et bilingue.
 - Exercice custom : nom et type obligatoires.

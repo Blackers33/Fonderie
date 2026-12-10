@@ -9,6 +9,7 @@ Avant une tâche, ouvre chaque fichier dont le sujet est touché :
 
 - **Vocabulaire** du domaine (User, Guest, Account, Backup…) : `GLOSSARY.md`
 - **Schéma** (tables, migrations, `exercisesData`) : `docs/agents/data-model.md`
+- **Architecture** (C4, couches de l'API, Event Storming) : `docs/architecture/c4.md`, `docs/architecture/event-storming.md`
 - **Backup / Restore** : `docs/agents/backup.md`
 - **Catalog Sync** (catalogue d'exercices, recherche d'exercices) : `docs/agents/catalog-sync.md`
 - **Identité** (Guest, Account, auth, routage d'entrée) : `docs/agents/identity.md`
