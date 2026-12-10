@@ -8,7 +8,7 @@ Seul un Account fait un Backup : un Guest n'envoie jamais rien au serveur.
 
 - **Déclenchement** : automatique et silencieux, en fin de séance et à chaque modification de routine.
 - **Lignes à uploader** : celles dont `updatedAt > lastUploadedAt` (colonne mobile uniquement, sur `programs`, `routines` et `workouts` ; null tant que la ligne n'a jamais été backupée).
-- **Séances** : une séance terminée n'est quasiment jamais modifiée, donc le Backup envoie une ligne `workouts` avec tout son lot de `performed_sets` d'un bloc ; `performed_sets` n'a pas de `lastUploadedAt`.
+- **Séances** : une séance finie n'est jamais modifiée, donc le Backup envoie une ligne `workouts` avec tout son lot de `performed_sets` d'un bloc ; `performed_sets` n'a pas de `lastUploadedAt`.
 - **Conflits** : aucune résolution, le dernier écrit gagne. Jamais de synchro bidirectionnelle sur une même table.
 
 ## Restore (Turso → appareil)

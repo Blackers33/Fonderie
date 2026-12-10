@@ -38,7 +38,7 @@ La mise à jour de la copie locale du Catalog depuis le serveur. Elle ne touche 
 _Avoid_: sync (seul), import
 
 **Delete**:
-Retirer définitivement une donnée d'un User (Routine, Workout terminé, Custom Exercise), sur tous ses appareils.
+Retirer définitivement une donnée d'un User (Routine, Workout fini, Custom Exercise), sur tous ses appareils.
 _Avoid_: effacer, retirer
 
 ### Entraînement
@@ -76,7 +76,7 @@ Une séance d'entraînement effectuée par un User, démarrée depuis une Routin
 _Avoid_: session, séance, training
 
 **Active Workout**:
-Un Workout démarré et pas encore terminé. Un User en a au plus un.
+Un Workout démarré et pas encore fini. Un User en a au plus un.
 _Avoid_: séance en cours, current workout, workout ouvert
 
 **Set**:
@@ -96,7 +96,7 @@ Mettre fin à un Active Workout dont aucun Set n'est completed : il disparaît s
 _Avoid_: annuler, supprimer
 
 **History**:
-L'ensemble des Workouts terminés d'un User.
+L'ensemble des Workouts finis d'un User.
 _Avoid_: journal, log, historique
 
 ### Progression
@@ -108,3 +108,21 @@ _Avoid_: progression, surcharge
 **Previous Performance**:
 Pour un Exercise et un numéro de Set donnés, le dernier Set completed correspondant, tous Workouts confondus.
 _Avoid_: dernière fois, record
+
+### Communauté
+
+**Community**:
+L'ensemble des Published Routines, publiées de façon anonyme, que les Users peuvent consulter et importer.
+_Avoid_: réseau social, feed
+
+**Published Routine**:
+Une copie publique d'une Routine, figée au moment de la publication : ses Exercises et ses Target Sets, jamais les performances de l'auteur. Modifier la Routine d'origine ne la change pas. Elle reste dans la Community après la suppression de l'Account de son auteur, sans plus aucun lien avec lui.
+_Avoid_: routine partagée, routine publique, template
+
+**Publish**:
+Rendre visible dans la Community une copie d'une Routine, sous forme de Published Routine.
+_Avoid_: partager, poster
+
+**Import**:
+Créer dans ses Routines une copie indépendante d'une Published Routine.
+_Avoid_: copier, cloner, télécharger
