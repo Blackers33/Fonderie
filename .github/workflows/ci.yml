@@ -3,17 +3,25 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]          
+    branches: [main]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5      
-      - uses: pnpm/action-setup@v4    
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v5
         with:
-          node-version: 24          
-          cache: pnpm               
+          node-version: 24
+          cache: pnpm
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f apps/api/Dockerfile -t fonderie-api .
