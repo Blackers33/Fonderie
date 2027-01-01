@@ -78,7 +78,7 @@ export const workouts = sqliteTable('workouts', {
   lastUploadedAt: integer('last_uploaded_at'), // null tant que jamais backupée
 })
 
-export const performedSets = sqliteTable('performed_sets', {
+export const workoutSets = sqliteTable('workout_sets', {
   id: text('id').primaryKey(),
   workoutId: text('workout_id').notNull(),
   exerciseId: text('exercise_id').notNull(),

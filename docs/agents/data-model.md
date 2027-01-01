@@ -11,13 +11,13 @@ Une routine embarque ses exercices et leurs séries cibles dans un seul champ JS
 
 ## Séances : table plate
 
-Exception au JSON : les séries réalisées vivent dans `performed_sets`, une ligne par série, rattachée à `workouts`. Pourquoi : elles sont interrogées par exercice (historique, volume, pré-remplissage du dernier poids utilisé, cœur de la surcharge progressive), ce qu'un JSON non indexable rendrait impossible en SQL.
+Exception au JSON : les Sets d'un Workout, cochés ou non, vivent dans `workout_sets`, une ligne par Set, rattachée à `workouts`. Pourquoi : ils sont interrogés par exercice (historique, volume, pré-remplissage du dernier poids utilisé, cœur de la surcharge progressive), ce qu'un JSON non indexable rendrait impossible en SQL.
 
-Au démarrage d'une séance depuis une routine, ses `targetSets` sont copiés en lignes `performed_sets` : copie indépendante, sans lien vivant vers la routine. `workouts.routineId` est nullable en prévision d'une séance libre, une fonctionnalité pas encore tranchée.
+Au démarrage d'une séance depuis une routine, ses `targetSets` sont copiés en lignes `workout_sets` : copie indépendante, sans lien vivant vers la routine. `workouts.routineId` est nullable en prévision d'une séance libre, une fonctionnalité pas encore tranchée.
 
 ## Exercices : catalogue relationnel
 
-`exercises` contient le catalogue global (`isCustom: false`, `ownerId: null`) et les Custom Exercises du User (`isCustom: true`, backupés comme le reste de ses données). `exercisesData` et `performed_sets` y renvoient par `exerciseId`, par convention (sans clé étrangère).
+`exercises` contient le catalogue global (`isCustom: false`, `ownerId: null`) et les Custom Exercises du User (`isCustom: true`, backupés comme le reste de ses données). `exercisesData` et `workout_sets` y renvoient par `exerciseId`, par convention (sans clé étrangère).
 
 - `id` est un slug stable (`bench_press`) : clé de traduction (table `exercise_translations`, peuplée par le Catalog Sync) et nom du fichier image sur le CDN (post-MVP ; jamais d'image en blob dans la base).
 - `name` est le libellé anglais, affiché quand une traduction manque.

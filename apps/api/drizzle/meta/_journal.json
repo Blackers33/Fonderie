@@ -43,6 +43,13 @@
       "when": 1798819864402,
       "tag": "0005_thick_krista_starr",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798826481970,
+      "tag": "0006_massive_talon",
+      "breakpoints": true
     }
   ]
 }

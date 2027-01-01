@@ -138,7 +138,7 @@ flowchart TB
 | **Identité** | `users` sur le serveur (email, hash du mot de passe) ; l'identité locale (`userId`, token) dans SecureStore | User créé (en Guest), Account créé, User connecté à un Account, User déconnecté, Account supprimé, Merge effectué |
 | **Catalogue** | `exercises` (Catalog et Custom Exercises), `exercise_translations` | Catalog Sync effectué, Custom Exercise créé, modifié, supprimé |
 | **Planification** | `routines` (Target Sets compris, dans `exercisesData`), `programs` | Routine créée, Target Sets définis, Routine modifiée, Routine supprimée, Program créé, Routine ajoutée à un Program |
-| **Séance** | `workouts`, `performed_sets` (les Sets) | Workout commencé, Workout libre démarré, Set ajusté, Set completed, Set décoché, Rest démarré, Rest écoulé, Rest passé, Workout fini, Workout abandonné, Workout supprimé |
+| **Séance** | `workouts`, `workout_sets` (les Sets) | Workout commencé, Workout libre démarré, Set ajusté, Set completed, Set décoché, Rest démarré, Rest écoulé, Rest passé, Workout fini, Workout abandonné, Workout supprimé |
 | **Sauvegarde** | Les colonnes `lastUploadedAt` sur le mobile ; sur le serveur, les copies des données du User | Backup effectué, Backup échoué, Restore effectué |
 | **Communauté** | Les Published Routines (table à créer) | Routine publiée, Routine importée |
 
@@ -207,7 +207,7 @@ flowchart LR
 
   catalogue -->|"id d'Exercise<br>Conformist"| planification
   catalogue -->|"id d'Exercise<br>Conformist"| seance
-  planification -->|"Target Sets copiés<br>ACL : toPerformedSets"| seance
+  planification -->|"Target Sets copiés<br>ACL : toWorkoutSets"| seance
 
   identite -->|"userId<br>Conformist"| catalogue
   identite -->|"userId<br>Conformist"| planification
@@ -242,7 +242,7 @@ flowchart LR
 | Amont → aval | Ce qui passe | Pattern |
 |---|---|---|
 | Catalogue → Planification, Séance | L'id d'un Exercise (`bench_press`) | Conformist |
-| Planification → Séance | Les Target Sets, copiés à `Workout commencé` | ACL : `toPerformedSets` (`apps/mobile/lib/performed-sets.ts`) les traduit en Sets |
+| Planification → Séance | Les Target Sets, copiés à `Workout commencé` | ACL : `toWorkoutSets` (`apps/mobile/lib/workout-sets.ts`) les traduit en Sets |
 | Identité → tous | Le `userId` | Conformist |
 | Planification, Séance, Catalogue → Sauvegarde | Les lignes à envoyer au Backup | Conformist : schémas identiques sur le mobile et le serveur |
 | API Sauvegarde → app | Backup et Restore | OHS/PL : routes JSON, DTO validés |
@@ -334,10 +334,10 @@ Séance :
 | Élément | Catégorie | Dans le code |
 |---|---|---|
 | Workout | Entité, racine de l'aggregate | Table `workouts` |
-| Set | Entité, dans l'aggregate | Table `performed_sets` |
+| Set | Entité, dans l'aggregate | Table `workout_sets` |
 | Charge (≥ 0 kg, décimale), Reps (entier ≥ 0), durée de Rest (0 = pas de Rest) | Value objects | Pas encore de type dédié (saisie : #43) |
 | Position d'un Set (Exercise + numéro de Set) | Value object | `exerciseId`, `exerciseOrder`, `setOrder` |
-| Démarrer un Workout (R1, R5) | Service de domaine | `startWorkout`, `toPerformedSets` |
+| Démarrer un Workout (R1, R5) | Service de domaine | `startWorkout`, `toWorkoutSets` |
 | Previous Performance | Service de domaine, en lecture | À venir (#48) |
 | Les 11 événements de la Séance | Événements de domaine | Pas de type dédié : ce sont les écritures en base |
 

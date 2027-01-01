@@ -1,7 +1,7 @@
 import { and, asc, eq } from 'drizzle-orm'
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite'
 import { db } from '@/lib/db/client'
-import { exercises, performedSets, workouts } from '@/lib/db/schema'
+import { exercises, workoutSets, workouts } from '@/lib/db/schema'
 import { toWorkoutSections } from '@/lib/workout-sections'
 
 // Séance prête à afficher, mise à jour à chaque écriture dans sa table
@@ -17,19 +17,19 @@ export function useWorkout(userId: string, workoutId: string) {
   const setsQuery = useLiveQuery(
     db
       .select({
-        id: performedSets.id,
-        exerciseId: performedSets.exerciseId,
+        id: workoutSets.id,
+        exerciseId: workoutSets.exerciseId,
         exerciseName: exercises.name,
-        exerciseOrder: performedSets.exerciseOrder,
-        reps: performedSets.reps,
-        weight: performedSets.weight,
-        completed: performedSets.completed,
-        restSeconds: performedSets.restSeconds,
+        exerciseOrder: workoutSets.exerciseOrder,
+        reps: workoutSets.reps,
+        weight: workoutSets.weight,
+        completed: workoutSets.completed,
+        restSeconds: workoutSets.restSeconds,
       })
-      .from(performedSets)
-      .leftJoin(exercises, eq(exercises.id, performedSets.exerciseId))
-      .where(eq(performedSets.workoutId, workoutId))
-      .orderBy(asc(performedSets.exerciseOrder), asc(performedSets.setOrder)),
+      .from(workoutSets)
+      .leftJoin(exercises, eq(exercises.id, workoutSets.exerciseId))
+      .where(eq(workoutSets.workoutId, workoutId))
+      .orderBy(asc(workoutSets.exerciseOrder), asc(workoutSets.setOrder)),
     [workoutId],
   )
 
