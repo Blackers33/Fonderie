@@ -72,7 +72,7 @@ export const workouts = sqliteTable('workouts', {
   updatedAt: integer('updated_at').notNull(),
 })
 
-export const performedSets = sqliteTable('performed_sets', {
+export const workoutSets = sqliteTable('workout_sets', {
   id: text('id').primaryKey(),
   workoutId: text('workout_id').notNull(),
   exerciseId: text('exercise_id').notNull(),

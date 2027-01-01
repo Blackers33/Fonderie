@@ -1,8 +1,8 @@
 import { and, eq, isNull } from 'drizzle-orm'
 import * as Crypto from 'expo-crypto'
 import { db } from '@/lib/db/client'
-import { performedSets, routines, workouts } from '@/lib/db/schema'
-import { toPerformedSets } from '@/lib/performed-sets'
+import { routines, workoutSets, workouts } from '@/lib/db/schema'
+import { toWorkoutSets } from '@/lib/workout-sets'
 
 // Renvoie l'id de la séance à ouvrir : celle en cours s'il y en a une,
 // sinon une nouvelle, copiée depuis la routine
@@ -36,8 +36,8 @@ export function startWorkout(userId: string, routineId: string): string {
         updatedAt: now,
       })
       .run()
-    tx.insert(performedSets)
-      .values(toPerformedSets(workoutId, routine.exercisesData, () => Crypto.randomUUID()))
+    tx.insert(workoutSets)
+      .values(toWorkoutSets(workoutId, routine.exercisesData, () => Crypto.randomUUID()))
       .run()
   })
 

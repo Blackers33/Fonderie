@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { toPerformedSets } from './performed-sets'
+import { toWorkoutSets } from './workout-sets'
 
-describe('toPerformedSets', () => {
-  it('copies a target set into a performed set, not completed', () => {
+describe('toWorkoutSets', () => {
+  it('copies a target set into a workout set, not completed', () => {
     const exercisesData = [
       {
         exerciseId: 'barbell_bench_press_medium_grip',
@@ -11,7 +11,7 @@ describe('toPerformedSets', () => {
       },
     ]
 
-    expect(toPerformedSets('workout-1', exercisesData, () => 'set-1')).toEqual([
+    expect(toWorkoutSets('workout-1', exercisesData, () => 'set-1')).toEqual([
       {
         id: 'set-1',
         workoutId: 'workout-1',
@@ -45,7 +45,7 @@ describe('toPerformedSets', () => {
     let count = 0
     const newId = () => `set-${++count}`
 
-    expect(toPerformedSets('workout-1', exercisesData, newId)).toMatchObject([
+    expect(toWorkoutSets('workout-1', exercisesData, newId)).toMatchObject([
       { id: 'set-1', exerciseId: 'bench_press', exerciseOrder: 0, setOrder: 0 },
       { id: 'set-2', exerciseId: 'bench_press', exerciseOrder: 0, setOrder: 1 },
       { id: 'set-3', exerciseId: 'overhead_press', exerciseOrder: 1, setOrder: 0 },

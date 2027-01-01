@@ -1,0 +1,1 @@
+ALTER TABLE `performed_sets` RENAME TO `workout_sets`;
