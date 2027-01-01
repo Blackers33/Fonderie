@@ -46,7 +46,6 @@ export const exerciseTranslations = sqliteTable('exercise_translations', {
 export const programs = sqliteTable('programs', {
   id: text('id').primaryKey(), // uuid généré côté client
   userId: text('user_id').notNull(),
-  programId: text('program_id'),
   name: text('name').notNull(),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
@@ -55,6 +54,7 @@ export const programs = sqliteTable('programs', {
 export const routines = sqliteTable('routines', {
   id: text('id').primaryKey(), // uuid généré côté client
   userId: text('user_id').notNull(),
+  programId: text('program_id'),
   name: text('name').notNull(),
   exercisesData: text('exercises_data', { mode: 'json' }).notNull().$type<RoutineExerciseData[]>(),
   createdAt: integer('created_at').notNull(),
